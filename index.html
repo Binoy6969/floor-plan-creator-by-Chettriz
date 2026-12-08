@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Floor Plan Creator by Chettriz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Floor Plan Creator</h1>
+      <p class="sub">2D Editor + 3D Preview</p>
+    </div>
+    <div class="top-actions">
+      <button id="btn2d" class="btn active">2D</button>
+      <button id="btn3d" class="btn">3D</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <h2>Tools</h2>
+      <label>Mode</label>
+      <div class="row">
+        <button id="modeDraw" class="btn small active">Draw Room</button>
+        <button id="modeSelect" class="btn small">Select/Move</button>
+      </div>
+
+      <label for="roomName">Room name</label>
+      <input id="roomName" type="text" value="Room" />
+
+      <label for="roomColor">Room color</label>
+      <input id="roomColor" type="color" value="#7cc4ff" />
+
+      <label for="wallHeight">Wall height (3D)</label>
+      <input id="wallHeight" type="number" min="1" max="10" step="0.1" value="2.8" />
+
+      <div class="row wrap">
+        <button id="btnDelete" class="btn danger">Delete Selected</button>
+        <button id="btnClear" class="btn danger">Clear All</button>
+      </div>
+
+      <h2>Plan</h2>
+      <div class="row wrap">
+        <button id="btnSave" class="btn">Save</button>
+        <button id="btnLoad" class="btn">Load</button>
+        <button id="btnExport" class="btn">Export JSON</button>
+      </div>
+
+      <div class="info" id="infoBox">
+        Tip: In <b>Draw Room</b> mode, drag on the grid to create a room.
+      </div>
+
+      <div class="stats">
+        <div>Rooms: <span id="roomCount">0</span></div>
+        <div>Selected: <span id="selectedName">None</span></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div id="view2d" class="view active">
+        <div class="canvas-wrap">
+          <canvas id="planCanvas" width="1000" height="700"></canvas>
+        </div>
+        <p class="hint">Grid: 1 square = 0.5m. Drag to draw. In Select mode, drag a room to move it.</p>
+      </div>
+
+      <div id="view3d" class="view">
+        <div id="threeContainer" class="three-container"></div>
+        <p class="hint">3D preview uses your 2D rooms. Rotate: drag. Zoom: mouse wheel/pinch (browser support).</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
